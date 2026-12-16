@@ -204,11 +204,11 @@ If this is set to `true` (default),  only save to localDir, never touch GitHub.
 
 ### usermap
 
-Maps the usernames from gitlab to github. If the assinee of the gitlab issue is equal to the one currently logged in github it will also get assigned without a usermap. The Mentions in issues will also be translated to the new github name.
+Maps gitlab user names to github users. This is used to properly set assignees in issues and PRs and to translate mentions in issues. If the assinee of the gitlab issue is equal to the one currently logged in github it will also get assigned without a usermap. The Mentions in issues will also be translated to the new github name.
 
 ### projectmap
 
-When one renames the project while transfering so that the projects don't loose there links to the mentioned issues.
+This is useful when migrating multiple projects if they are renamed at destination. Provide a map from gitlab names to github names so that any cross-project references (e.g. issues) are not lost.
 
 ### csvImport.projectMapCsv
 
@@ -314,14 +314,6 @@ Suggested values:
 ### mergeRequests
 
 Object consisting of `logfile` and `log`. If `log` is set to `true`, then the merge requests are logged in the specified file and not migrated. Conversely, if `log` is set to `false`, then the merge requests are migrated to GitHub and not logged. If the source or target branches linked to the merge request have been deleted, the merge request cannot be migrated to a pull request; instead, an issue with a custom "gitlab merge request" tag is created with the full comment history of the merge request.
-
-### usermap
-
-Maps gitlab user names to github users. This is used to properly set assignees in issues and PRs and to translate mentions in issues.
-
-### projectmap
-
-This is useful when migrating multiple projects if they are renamed at destination. Provide a map from gitlab names to github names so that any cross-project references (e.g. issues) are not lost.
 
 ## Import limit
 
