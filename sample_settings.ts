@@ -33,6 +33,17 @@ export default {
     // connectionString: 'DefaultEndpointsProtocol=...;AccountName=...;AccountKey=...;EndpointSuffix=core.windows.net',
     // endpoint: 'https://myaccount.blob.core.windows.net' // optional override
   },
+  // Optional: store attachments on a local/network drive and upload them
+  // into the GitHub repository (alternative to s3/azure; see README)
+  localGithub: {
+    localDir: 'D:/gitlab-attachments',  // local disk or network drive (required)
+    // commitToRepo: true,              // false: no archive commit in the repo; images/videos
+                                        //        still upload inline, other files keep GitLab URLs.
+    repoDir: 'attachments',             // directory inside the GitHub repo (default: "attachments")
+    // branch: 'main',                  // default: the repo's default branch
+    maxMB: 50,                          // skip GitHub upload above this size
+    // localOnly: true,                 // true: only save to localDir, never touch GitHub
+  },
   usermap: {
     'username.gitlab.1': 'username.github.1',
     'username.gitlab.2': 'username.github.2',

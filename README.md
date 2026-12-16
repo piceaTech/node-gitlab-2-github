@@ -173,6 +173,35 @@ URL to override the default endpoint. Default value `https://myaccount.blob.core
 
 Full connection string that contains accountName, accountKey, container and endpoint. Can be used to define connection paramters in one place.
 
+LocalGithubAttachmentSettings {
+  branch?: string;       // 
+  maxMB?: number;        // skip GitHub upload above this size (default: 50)
+  localOnly?: boolean;    // true: do not touch GitHub at all (no commit, no
+                         // attachment-store upload); links keep their GitLab URLs
+  commitToRepo?: boolean; // 
+
+### localGithub (optional, alternative to azure and s3)
+
+Local archive and GitHub storage as an alternative to azure and s3 can be used to archive attachments from issues on local or network drive. If omitted, `has attachment` label will be added to GitHub issue.
+
+#### localGithub.localDir
+Required local disk or network drive to archive GitLab issues attachments into.
+
+#### localGithub.commitToRepo
+If this is set to `true` (default) GitLab issues attachments are commit/pushed into the GitHub repository. When disabled, images and videos still uploaded to the GitHub attachment store and rendered inline, while other file types will keep their GitLab URLs.
+
+#### localGithub.repoDir
+Directory inside the GitHub repo where to archive the GitLab issues attachments (default: "attachments").
+
+#### localGithub.branch
+Optional setting indicating on which branch to archive the GitLab issues attachments in the GutHub repo. Defaults to the repository's default branch.
+
+#### localGithub.maxMB
+Skip GitHub upload of attachment files above this size. (default: 50).
+
+#### localGithub.localOnly
+If this is set to `true` (default),  only save to localDir, never touch GitHub.
+
 ### usermap
 
 Maps the usernames from gitlab to github. If the assinee of the gitlab issue is equal to the one currently logged in github it will also get assigned without a usermap. The Mentions in issues will also be translated to the new github name.
