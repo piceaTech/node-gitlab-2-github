@@ -45,6 +45,7 @@ export default interface Settings {
   };
   s3?: S3Settings;
   azure?: AzureBlobSettings;
+  localGithub?: LocalGithubAttachmentSettings;
 }
 
 export interface GithubSettings {
@@ -83,4 +84,19 @@ export interface AzureBlobSettings {
   container: string;
   // optional: override base URL if using sovereign clouds/custom domain
   endpoint?: string; // e.g. https://<acct>.blob.core.windows.net
+}
+
+export interface LocalGithubAttachmentSettings {
+  // Folder (local disk or network drive) where all attachments are stored
+  localDir: string;
+  // If false: do not commit files into the repository (default: true)
+  commitToRepo?: boolean;
+  // Directory inside the GitHub repository where files are committed (default: "attachments")
+  repoDir?: string;
+  // Branch to commit to (default: the repository's default branch)
+  branch?: string;
+  // Skip the GitHub upload for files larger than this many MB (default: 50)
+  maxMB?: number;
+  // If true: only store files locally, do not upload to GitHub
+  localOnly?: boolean;
 }

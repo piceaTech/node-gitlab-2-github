@@ -481,7 +481,7 @@ export class GithubHelper {
     if (
       item.description &&
       item.description.indexOf('/uploads/') > -1 &&
-      !settings.s3
+      !settings.s3 && !settings.localGithub
     ) {
       labels.push('has attachment');
     }
