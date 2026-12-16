@@ -222,7 +222,7 @@ export const migrateAttachments = async (
 
   return body.replace(
     regexp,
-    ({}, {}, {}, {}, offset, {}) => offsetToAttachment[offset]
+    (match, prefix, name, url, attrs, offset) => offsetToAttachment[offset]
   );
 };
 
